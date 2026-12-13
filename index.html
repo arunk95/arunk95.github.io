@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arun Kumar, PhD</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F4EC;--card:#FCFAF5;--ink:#1B2A41;--muted:#5C6675;--line:rgba(27,42,65,.14);--grid:rgba(27,42,65,.055);--accent:#2F6F6A;--nuc:#6466A6;--mit:#D9745B;--er:#3F8F82;--gol:#D9A23F;--ves:#A8688C;--mem:#7891AA}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101828;--card:#172135;--ink:#EEEAE0;--muted:#A5ADBD;--line:rgba(238,234,224,.15);--grid:rgba(238,234,224,.04);--accent:#7CC8BC;--nuc:#9A9CE0;--mit:#F0937A;--er:#6CC3B3;--gol:#EDBE66;--ves:#CF8FB2;--mem:#93AEC9}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;color:var(--ink);font:1.02rem/1.65 "Space Grotesk",sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(2.6rem,7vw,4rem);margin:.3em 0 0}
+h2{font-size:clamp(2rem,5vw,2.8rem);margin:0 0 .8em}
+h3{font-size:1.15rem;margin:0}
+a{color:var(--accent)}
+.mono,nav a,.when{font:400 .76rem "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:1.4rem;overflow-x:auto;padding:.9rem 1.25rem;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;text-decoration:none;padding-bottom:.2rem;border-bottom:2px solid transparent}
+nav a:first-child{margin-left:auto}
+nav a:last-child{margin-right:auto}
+nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+.banner{height:clamp(120px,20vw,220px);background:url("banner.jpg") center/cover,linear-gradient(110deg,#1B2A41,#2F6F6A 65%,#D9A23F)}
+header,#home-note{text-align:center;padding:1rem 1.25rem 0}
+main{max-width:44rem;margin:auto;padding:2.5rem 1.25rem 5rem}
+.reading .banner,.reading header,.reading #home-note{display:none}
+.js section{display:none}
+.js section.show{display:block}
+ul{list-style:none;padding:0}
+li{padding:1rem 0;border-top:1px solid var(--line)}
+li p{margin:.3rem 0 0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:2rem;padding:.3rem .9rem}
+
+/* The cell: large on the home view, a small floating button while reading */
+#cell{width:min(640px,96vw);margin:1rem auto}
+#cell svg{display:block;width:100%}
+.lab{font:700 14px "Space Mono",monospace;letter-spacing:.04em;fill:var(--ink)}
+.lead{stroke:var(--muted);stroke-width:1;opacity:.6}
+svg a{cursor:pointer;outline:none}
+svg a .o{transition:filter .2s,opacity .2s}
+svg a:hover .o,svg a:focus-visible .o,svg a[aria-current] .o{filter:drop-shadow(0 0 6px var(--gol))}
+.reading #cell{position:fixed;z-index:6;left:1rem;top:4.2rem;width:92px;margin:0;border-radius:50%;cursor:pointer;transition:width .3s,border-radius .3s,background-color .3s,box-shadow .3s}
+.reading #cell .note{opacity:0;transition:opacity .2s}
+.reading #cell.open,.reading #cell:focus-within{width:min(440px,92vw);border-radius:20px;background:var(--card);box-shadow:0 18px 50px rgba(10,20,40,.22)}
+.reading #cell.open .note,.reading #cell:focus-within .note{opacity:1}
+@media (max-width:980px){.reading main{padding-top:7rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Pages">
+  <a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#techniques">Techniques</a><a href="#publications">Publications</a><a href="#community">Community</a><a href="#contact">Contact</a>
+</nav>
+<div class="banner" role="img" aria-label="Research image banner"></div>
+<header>
+  <p class="mono">Toronto, Canada</p>
+  <h1>Arun Kumar, PhD</h1>
+  <p>Postdoctoral Fellow in Dr. Daniel Durocher's lab, Lunenfeld-Tanenbaum Research Institute.<br>I study how cells respond to DNA damage.</p>
+</header>
+
+<div id="cell">
+<svg viewBox="0 0 600 460" aria-label="Cell navigation">
+  <path d="M300 40C430 40 505 125 500 235S420 420 298 420 100 340 100 230 170 40 300 40Z" fill="var(--card)"/>
+  <g fill="var(--mem)" opacity=".55"><circle cx="300" cy="90" r="3"/><circle cx="455" cy="270" r="3"/><circle cx="285" cy="385" r="3"/><circle cx="135" cy="275" r="3"/><circle cx="220" cy="105" r="3"/><circle cx="430" cy="300" r="3"/></g>
+
+  <a href="#contact"><title>Contact</title>
+    <path class="o" d="M300 40C430 40 505 125 500 235S420 420 298 420 100 340 100 230 170 40 300 40Z" fill="none" stroke="var(--mem)" stroke-width="10"/>
+    <path d="M300 40C430 40 505 125 500 235S420 420 298 420 100 340 100 230 170 40 300 40Z" fill="none" stroke="var(--card)" stroke-width="3"/>
+    <g class="note"><path class="lead" d="M80 48L151 94"/><text class="lab" x="8" y="40">Contact</text></g></a>
+
+  <a href="#about"><title>About</title>
+    <g class="o"><circle cx="265" cy="215" r="70" fill="var(--nuc)" fill-opacity=".28" stroke="var(--nuc)" stroke-width="4"/><circle cx="248" cy="228" r="22" fill="var(--nuc)"/></g>
+    <g class="note"><path class="lead" d="M62 262L210 236"/><text class="lab" x="8" y="268">About</text></g></a>
+
+  <a href="#research"><title>Research</title>
+    <g class="o" fill="var(--mit)" fill-opacity=".25" stroke="var(--mit)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(392 118) rotate(35)"><ellipse rx="44" ry="22"/><path fill="none" d="M-28 0l9-9 10 18 10-18 10 18 10-18 7 9"/></g>
+      <g transform="translate(195 342) rotate(-25)"><ellipse rx="44" ry="22"/><path fill="none" d="M-28 0l9-9 10 18 10-18 10 18 10-18 7 9"/></g></g>
+    <g class="note"><path class="lead" d="M510 72L420 108"/><text class="lab" x="592" y="68" text-anchor="end">Research</text></g></a>
+
+  <a href="#techniques"><title>Techniques</title>
+    <g class="o" fill="none" stroke="var(--er)" stroke-width="8" stroke-linecap="round">
+      <path d="M331 160A86 86 0 0 1 308 290M349 157A102 102 0 0 1 324 299M369 160A118 118 0 0 1 350 297"/></g>
+    <g class="note"><path class="lead" d="M490 220L385 218"/><text class="lab" x="592" y="225" text-anchor="end">Techniques</text></g></a>
+
+  <a href="#publications"><title>Publications</title>
+    <g class="o" fill="none" stroke="var(--gol)" stroke-width="9" stroke-linecap="round"><path d="M330 338q42-18 82 0M338 357q34-14 66 0M347 376q25-10 48 0"/></g>
+    <g class="note"><path class="lead" d="M500 398L412 360"/><text class="lab" x="592" y="415" text-anchor="end">Publications</text></g></a>
+
+  <a href="#community"><title>Community</title>
+    <g class="o" fill="var(--ves)" fill-opacity=".3" stroke="var(--ves)" stroke-width="4"><circle cx="165" cy="150" r="17"/><circle cx="191" cy="171" r="11"/><circle cx="154" cy="182" r="9"/></g>
+    <g class="note"><path class="lead" d="M70 130L148 148"/><text class="lab" x="8" y="120">Community</text></g></a>
+</svg>
+</div>
+<p id="home-note" class="mono">Choose a part of the cell</p>
+
+<main>
+<section data-page="about"><h2>About</h2>
+  <p>I am a molecular biologist working on genome stability. My path runs from tRNA gene replication stress, to protein quality control in yeast, to DNA damage tolerance in human disease.</p>
+  <ul>
+    <li><span class="when">2017 to 2023</span><h3>PhD, Medical Genetics, University of British Columbia</h3><p>Thesis: DNA damage induced SUMOylation regulates intranuclear quality control in <i>Saccharomyces cerevisiae</i>. Awards: Rotation program award, Patricia Baird prize, Lloyd Skarsgard Award for research excellence.</p></li>
+    <li><span class="when">2013 to 2017</span><h3>B.Tech, Biotechnology, Manipal Institute of Technology</h3><p>Thesis: Role of H2A.Z in replication fork stalling at different tRNA genes. Certificate of Merit, 2014 to 2016.</p></li>
+  </ul></section>
+
+<section data-page="research"><h2>Research</h2>
+  <p>What excites me: working out how a cell notices damage, and how those answers can expose weaknesses in cancer.</p>
+  <ul>
+    <li><span class="when">Dec 2024 to now</span><h3>Postdoctoral Fellow, Lunenfeld-Tanenbaum Research Institute</h3><p>Durocher lab. Why losing the CIP2A-TOPBP1 complex is synthetic lethal with BRCA deficiency, and the structure of the complex.</p></li>
+    <li><span class="when">May 2018 to Oct 2024</span><h3>PhD candidate and Postdoctoral Fellow, BC Cancer</h3><p>Stirling lab. Protein quality control and the DNA damage response in yeast, including SUMOylation of small heat shock proteins, R-loops and phase separation.</p></li>
+    <li><span class="when">Aug 2017 to Apr 2018</span><h3>Rotation student, University of British Columbia</h3><p>Brown and Hoodless labs. Epigenetic factors in X-inactivation and liver development.</p></li>
+    <li><span class="when">Jan to Jun 2017</span><h3>Dissertation student, CCMB, Hyderabad</h3><p>Bhargava lab. Replication fork stalling and DNA damage at RNA Pol III genes.</p></li>
+  </ul></section>
+
+<section data-page="techniques"><h2>Techniques</h2>
+  <p class="mono">Biochemistry and structure</p>
+  <ul class="chips"><li>Protein purification</li><li>Cryo-EM</li><li>Protein-protein interactions</li><li>Protein modifications</li></ul>
+  <p class="mono">Genetics and cell biology</p>
+  <ul class="chips"><li>Yeast strain construction</li><li>Protein tagging</li><li>ChIP-qPCR</li><li>Human cell lines</li><li>Mouse liver</li></ul>
+  <p class="mono">Computational</p>
+  <ul class="chips"><li>In-silico analysis</li></ul></section>
+
+<section data-page="publications"><h2>Publications</h2>
+  <p class="mono">* co-first author</p>
+  <ul class="pubs">
+    <li><span class="when">2026, Mol Cell</span><h3><a>Mitotic single-stranded DNA suppression by DDIAS</a></h3><p>Xue et al., including Kumar A.</p></li>
+    <li><span class="when">Under review, EMBO Reports</span><h3>The CIP2A pathway of mitotic DNA damage tolerance and repair</h3><p>Bonnet C*, Kumar A*, Talipova K*, Xue Y*, Hoeg L, Durocher D.</p></li>
+    <li><span class="when">2025, Nat Commun</span><h3><a>DNA lesions can frequently precede DNA:RNA hybrid accumulation</a></h3><p>Mangione et al., including Kumar A.</p></li>
+    <li><span class="when">2025, PNAS</span><h3><a>Dominant mutation mapping elucidates structure function relationships in the Mus81 endonuclease</a></h3><p>Oppedisano et al., including Kumar A.</p></li>
+    <li><span class="when">2024, Nat Commun</span><h3><a>Dynamics of DNA damage-induced nuclear inclusions are regulated by SUMOylation of Btn2</a></h3><p><b>Kumar A</b>, Mathew V, Stirling PC.</p></li>
+    <li><span class="when">2022, J Biol Chem</span><h3><a>Nuclear protein quality control in yeast: the latest INQuiries</a></h3><p><b>Kumar A</b>, Mathew V, Stirling PC.</p></li>
+    <li><span class="when">2022, G3</span><h3><a>Integrative analysis and prediction of human R-loop binding proteins</a></h3><p><b>Kumar A*</b>, Fournier LA*, Stirling PC.</p></li>
+    <li><span class="when">2021, bioRxiv</span><h3><a>DYNLL1 mis-splicing is associated with replicative genome instability in SF3B1 mutant cells</a></h3><p>Tam AS et al., including Kumar A.</p></li>
+    <li><span class="when">2020, J Cell Sci</span><h3><a>Cdc48 regulates intranuclear quality control sequestration of the Hsh155 splicing factor in budding yeast</a></h3><p>Mathew V, Kumar A, et al.</p></li>
+    <li><span class="when">2019, Nat Commun</span><h3><a>MRE11-RAD50-NBS1 promotes Fanconi Anemia R-loop suppression at transcription-replication conflicts</a></h3><p>Chang EYC et al., including Kumar A.</p></li>
+    <li><span class="when">2018, Genes</span><h3><a>Chromatin as a platform for modulating the replication stress response</a></h3><p>Fournier LA*, <b>Kumar A*</b>, Stirling PC.</p></li>
+    <li><span class="when">Provisional patent 63/347,697</span><h3>Novel synthetic yeast strains and uses thereof</h3><p>Contributor. Inventors: P. Stirling, P. Hieter, N. O'Neil.</p></li>
+  </ul></section>
+
+<section data-page="community"><h2>Teaching and community</h2>
+  <ul>
+    <li><h3>Vancouver Yeast Meeting</h3><p>Led the organizing committee for over three years, bringing together 15+ labs from Vancouver and Seattle each quarter.</p></li>
+    <li><h3>Teaching assistant, UBC</h3><p>MEDG421 Fundamentals of Cancer Biology and MEDG505 Genome Analyses.</p></li>
+    <li><h3>Science Communication Committee, LTRI</h3><p>Graphic designer, creating infographics and visuals about trainee research.</p></li>
+    <li><h3>Postdoctoral Committee, LTRI</h3><p>Organizing workshops, talks, networking and social events.</p></li>
+  </ul></section>
+
+<section data-page="contact"><h2>Contact</h2>
+  <ul>
+    <li><a href="mailto:akumar@lunenfeld.ca">akumar@lunenfeld.ca</a></li>
+    <li><a href="https://github.com/arunk95">GitHub</a></li>
+    <li><a href="cv.pdf">Download CV</a></li>
+  </ul></section>
+</main>
+
+<script>
+const root=document.documentElement, body=document.body, cell=document.getElementById("cell");
+root.classList.add("js");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let shut=false;
+function go(){
+  const page=location.hash.slice(1)||"home";
+  const before=cell.getBoundingClientRect(), was=body.classList.contains("reading");
+  cell.classList.remove("open");
+  if(document.activeElement) document.activeElement.blur();
+  body.classList.toggle("reading",page!=="home");
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("show",s.dataset.page===page));
+  document.querySelectorAll("nav a, svg a").forEach(a=>
+    a.getAttribute("href")==="#"+page ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  scrollTo(0,0);
+  const after=cell.getBoundingClientRect();
+  if(!calm && was!==body.classList.contains("reading"))   // glide between centre and corner
+    cell.animate([{transformOrigin:"0 0",transform:`translate(${before.left-after.left}px,${before.top-after.top}px) scale(${before.width/after.width})`},{transformOrigin:"0 0",transform:"none"}],{duration:550,easing:"ease"});
+}
+addEventListener("hashchange",go);
+cell.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse" && !shut) cell.classList.add("open")});
+cell.addEventListener("mouseleave",()=>{shut=false;cell.classList.remove("open")});
+cell.addEventListener("click",e=>{
+  if(!body.classList.contains("reading")) return;
+  if(!cell.classList.contains("open")){e.preventDefault();cell.classList.add("open");return;}  // first tap opens
+  if(e.target.closest("a")){shut=true;cell.classList.remove("open");}
+});
+addEventListener("click",e=>{if(!cell.contains(e.target)) cell.classList.remove("open")});
+document.querySelectorAll(".pubs h3 a").forEach(a=>a.href="https://pubmed.ncbi.nlm.nih.gov/?term="+encodeURIComponent(a.textContent));
+go();
+</script>
+</body>
+</html>
